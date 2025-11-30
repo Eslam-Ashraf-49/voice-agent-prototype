@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  rag_service:
+    build: ./rag_service
+    container_name: rag_service
+    volumes:
+      - ./rag_service:/app
+    working_dir: /app
+    command: python rag_server.py
+    ports:
+      - "8000:8000"
+  token_server:
+    build: ./token_server
+    container_name: token_server
+    volumes:
+      - ./token_server:/app
+    working_dir: /app
+    command: node server.js
+    ports:
+      - "3000:3000"
